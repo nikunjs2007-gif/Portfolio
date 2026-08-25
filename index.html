@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nikunj Saini — E-Commerce · AI · Web Development</title>
+<meta name="description" content="Portfolio of Nikunj Saini — e-commerce, digital marketing, AI, and web development.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper: #FAFAF7;
+    --paper-dim: #F1F0EA;
+    --ink: #14171F;
+    --ink-soft: #4A4E5A;
+    --muted: #8B8D98;
+    --line: #DAD8CE;
+    --accent: #2A4CFF;
+    --accent-warm: #FF5A36;
+    --radius: 3px;
+    --display: 'Space Grotesk', sans-serif;
+    --body: 'IBM Plex Sans', sans-serif;
+    --mono: 'IBM Plex Mono', monospace;
+  }
+
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+  body{
+    margin:0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--body);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  a{ color: inherit; }
+  img{ max-width:100%; display:block; }
+
+  .wrap{ max-width: 960px; margin: 0 auto; padding: 0 24px; }
+
+  /* ---------- Top bar: catalog header ---------- */
+  .topbar{
+    border-bottom: 1px solid var(--line);
+    position: sticky; top:0; z-index: 20;
+    background: rgba(250,250,247,0.92);
+    backdrop-filter: blur(6px);
+  }
+  .topbar-inner{
+    display:flex; align-items:center; justify-content:space-between;
+    padding: 14px 0;
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.04em;
+  }
+  .topbar-sku{ color: var(--muted); }
+  .topbar-nav{ display:flex; gap:22px; }
+  .topbar-nav a{ text-decoration:none; color: var(--ink-soft); }
+  .topbar-nav a:hover, .topbar-nav a:focus-visible{ color: var(--accent); }
+
+  /* ---------- Hero: product listing ---------- */
+  .hero{ padding: 64px 0 40px; }
+  .eyebrow{
+    font-family: var(--mono); font-size: 12px; color: var(--accent-warm);
+    text-transform: uppercase; letter-spacing: 0.12em; margin: 0 0 14px;
+  }
+  h1.name{
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: clamp(2.4rem, 6vw, 4rem);
+    line-height: 1.02;
+    margin: 0 0 12px;
+    letter-spacing: -0.01em;
+  }
+  .tagline{
+    font-size: clamp(1.05rem, 2vw, 1.3rem);
+    color: var(--ink-soft);
+    max-width: 620px;
+    margin: 0 0 28px;
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 28px;
+    margin-top: 36px;
+    align-items: start;
+  }
+  @media (max-width: 760px){ .hero-grid{ grid-template-columns: 1fr; } }
+
+  .summary-block p{ margin: 0 0 14px; color: var(--ink-soft); }
+
+  .cta-row{ display:flex; gap:12px; flex-wrap:wrap; margin-top: 20px; }
+  .btn{
+    font-family: var(--mono); font-size: 13px;
+    padding: 11px 18px; border-radius: var(--radius);
+    text-decoration:none; border:1px solid var(--ink);
+    display:inline-flex; align-items:center; gap:8px;
+    transition: background 0.15s ease, color 0.15s ease, transform 0.1s ease;
+  }
+  .btn-solid{ background: var(--ink); color: var(--paper); }
+  .btn-solid:hover{ background: var(--accent); border-color: var(--accent); transform: translateY(-1px); }
+  .btn-outline{ background: transparent; color: var(--ink); }
+  .btn-outline:hover{ background: var(--paper-dim); transform: translateY(-1px); }
+  .btn:focus-visible{ outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  /* ---------- Spec sheet card ---------- */
+  .spec-card{
+    border: 1px solid var(--line);
+    background: white;
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .spec-card-head{
+    font-family: var(--mono); font-size: 11px;
+    text-transform: uppercase; letter-spacing: 0.1em;
+    color: var(--muted);
+    padding: 12px 18px;
+    border-bottom: 1px solid var(--line);
+    display:flex; justify-content: space-between;
+  }
+  .badge{
+    font-family: var(--mono); font-size: 10px;
+    color: #1F8A4C; background: #E7F5EC;
+    padding: 2px 8px; border-radius: 999px;
+    border: 1px solid #C9E9D4;
+  }
+  .spec-rows{ padding: 6px 0; }
+  .spec-row{
+    display:flex; justify-content: space-between; gap: 16px;
+    padding: 11px 18px;
+    border-bottom: 1px solid var(--paper-dim);
+    font-size: 13.5px;
+  }
+  .spec-row:last-child{ border-bottom:none; }
+  .spec-label{ color: var(--muted); font-family: var(--mono); font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.05em; }
+  .spec-value{ text-align: right; color: var(--ink); font-weight: 500; }
+
+  /* ---------- Section framing ---------- */
+  section{ padding: 56px 0; border-top: 1px solid var(--line); }
+  .section-head{
+    display:flex; align-items:baseline; gap: 14px; margin-bottom: 34px;
+  }
+  .section-num{ font-family: var(--mono); color: var(--accent-warm); font-size: 13px; }
+  h2{
+    font-family: var(--display); font-weight: 600;
+    font-size: clamp(1.4rem, 3vw, 1.9rem);
+    margin: 0; letter-spacing: -0.01em;
+  }
+
+  /* ---------- Experience: order history ---------- */
+  .listing{
+    display:grid;
+    grid-template-columns: 140px 1fr;
+    gap: 24px;
+    padding: 22px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .listing:last-child{ border-bottom: none; }
+  .listing-meta{ font-family: var(--mono); font-size: 12px; color: var(--muted); }
+  .listing-meta .dur{ display:block; margin-top: 4px; color: var(--accent); }
+  .listing h3{ font-family: var(--display); font-size: 1.15rem; margin: 0 0 4px; font-weight: 600; }
+  .listing .org{ color: var(--ink-soft); font-size: 13.5px; margin-bottom: 12px; }
+  .listing ul{ margin: 0; padding-left: 18px; color: var(--ink-soft); font-size: 14.5px; }
+  .listing li{ margin-bottom: 6px; }
+  @media (max-width: 620px){ .listing{ grid-template-columns: 1fr; } .listing-meta{ display:flex; gap:10px; } .listing-meta .dur{ display:inline; margin:0; } }
+
+  /* ---------- Projects: catalog grid ---------- */
+  .catalog{
+    display:grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+  }
+  @media (max-width: 700px){ .catalog{ grid-template-columns: 1fr; } }
+  .item{
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 20px;
+    background: white;
+    transition: border-color 0.15s ease, transform 0.15s ease;
+  }
+  .item:hover{ border-color: var(--accent); transform: translateY(-2px); }
+  .item-tag{ font-family: var(--mono); font-size: 10.5px; color: var(--accent); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 10px; display:block; }
+  .item h3{ font-family: var(--display); font-size: 1.05rem; margin: 0 0 8px; font-weight: 600; }
+  .item p{ font-size: 13.8px; color: var(--ink-soft); margin: 0 0 10px; }
+  .item a.code-link{ font-family: var(--mono); font-size: 12px; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+
+  /* ---------- Skills: filter chips ---------- */
+  .chip-group{ margin-bottom: 22px; }
+  .chip-group-label{ font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 10px; display:block; }
+  .chips{ display:flex; flex-wrap: wrap; gap: 9px; }
+  .chip{
+    font-family: var(--mono); font-size: 12.5px;
+    padding: 7px 13px; border: 1px solid var(--line); border-radius: 999px;
+    background: white; color: var(--ink-soft);
+  }
+
+  /* ---------- Education / Certifications ---------- */
+  .two-col{ display:grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+  @media (max-width: 700px){ .two-col{ grid-template-columns: 1fr; gap: 32px; } }
+  .edu-item{ margin-bottom: 20px; }
+  .edu-item h3{ font-family: var(--display); font-size: 1rem; margin: 0 0 4px; font-weight: 600; }
+  .edu-item .meta{ font-family: var(--mono); font-size: 12px; color: var(--muted); }
+  .cert-list{ list-style: none; margin:0; padding:0; }
+  .cert-list li{
+    padding: 10px 0; border-bottom: 1px solid var(--paper-dim);
+    font-size: 13.8px; color: var(--ink-soft);
+    display:flex; gap:10px;
+  }
+  .cert-list li::before{ content: "—"; color: var(--accent-warm); font-family: var(--mono); }
+
+  /* ---------- Footer ---------- */
+  footer{
+    padding: 40px 0 60px;
+    font-family: var(--mono); font-size: 12px; color: var(--muted);
+    display:flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+  }
+  footer a{ color: var(--ink-soft); text-decoration: underline; text-underline-offset: 3px; }
+
+  /* ---------- Reveal on scroll ---------- */
+  .reveal{ opacity: 0; transform: translateY(14px); transition: opacity 0.5s ease, transform 0.5s ease; }
+  .reveal.in{ opacity: 1; transform: translateY(0); }
+  @media (prefers-reduced-motion: reduce){
+    .reveal{ opacity:1; transform:none; transition:none; }
+    html{ scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap topbar-inner">
+    <span class="topbar-sku">NS-2026 · DELHI, IN</span>
+    <nav class="topbar-nav">
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#education">Education</a>
+    </nav>
+  </div>
+</div>
+
+<header class="hero wrap">
+  <p class="eyebrow">Available for internships · Fall 2026</p>
+  <h1 class="name">Nikunj Saini</h1>
+  <p class="tagline">E-commerce, digital marketing, AI, and web development — building applied experience one shipped project at a time.</p>
+
+  <div class="hero-grid">
+    <div class="summary-block reveal">
+      <p>Student building applied experience across AI, web development, and digital marketing through competitive internships and self-directed projects. Selected for an AI internship via iStudio's competitive iCAT screening; independently built and shipped web projects using HTML, CSS, and JavaScript; grew audience reach for an international student organization through campaign-based social marketing.</p>
+      <p>Currently pursuing parallel degrees in E-Commerce &amp; Digital Applications and Business Studies (Finance), combining technical fluency with a business lens.</p>
+      <div class="cta-row">
+        <a class="btn btn-solid" href="mailto:nikunj.s7002@gmail.com">Email me</a>
+        <a class="btn btn-outline" href="https://linkedin.com/in/nikunj-saini-52b503385" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn btn-outline" href="https://github.com/nikunjs2007-gif" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+
+    <div class="spec-card reveal">
+      <div class="spec-card-head">
+        <span>Profile spec</span>
+        <span class="badge">● Open to roles</span>
+      </div>
+      <div class="spec-rows">
+        <div class="spec-row"><span class="spec-label">Location</span><span class="spec-value">Delhi, India</span></div>
+        <div class="spec-row"><span class="spec-label">Focus</span><span class="spec-value">E-commerce · AI · Web Dev</span></div>
+        <div class="spec-row"><span class="spec-label">Education</span><span class="spec-value">B.S. E-Commerce · B.M.S. Finance</span></div>
+        <div class="spec-row"><span class="spec-label">GPA</span><span class="spec-value">9.1 CGPA (Yr 1)</span></div>
+        <div class="spec-row"><span class="spec-label">Phone</span><span class="spec-value">+91 90909 82983</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="experience" class="wrap">
+  <div class="section-head reveal">
+    <span class="section-num">01</span>
+    <h2>Experience</h2>
+  </div>
+
+  <div class="listing reveal">
+    <div class="listing-meta">iStudio<span class="dur">3 months</span></div>
+    <div>
+      <h3>Artificial Intelligence Intern</h3>
+      <div class="org">Selected via iStudio's Internship Common Aptitude Test (iCAT)</div>
+      <ul>
+        <li>Passed a competitive entrance exam to join the AI internship cohort.</li>
+        <li>Built foundational knowledge of AI, machine learning, and deep learning through mentor-led sessions and hands-on exercises.</li>
+        <li>Collaborated with a project team on assigned AI tasks, contributing to discussions and problem-solving reviews.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="listing reveal">
+    <div class="listing-meta">Oasis Infobyte<span class="dur">1 month</span></div>
+    <div>
+      <h3>Web Development &amp; Design Intern</h3>
+      <div class="org">Front-end development, HTML/CSS/JavaScript</div>
+      <ul>
+        <li>Built responsive web pages from scratch, translating design requirements into working code.</li>
+        <li>Developed a temperature converter app with input validation and unit conversion logic as an independent project.</li>
+        <li>Debugged layout and functionality issues in collaboration with mentors.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="listing reveal">
+    <div class="listing-meta">IMUN<span class="dur">Jun – Jul 2026</span></div>
+    <div>
+      <h3>Social Media Marketing Intern</h3>
+      <div class="org">International Model United Nations</div>
+      <ul>
+        <li>Promoted IMUN conferences through creative social media campaigns targeting schools and universities.</li>
+        <li>Recruited new members and delegates through outreach and referral-based marketing campaigns.</li>
+        <li>Completed structured training in digital promotion, referral marketing, and communication strategy with a global network of coordinators.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="projects" class="wrap">
+  <div class="section-head reveal">
+    <span class="section-num">02</span>
+    <h2>Projects</h2>
+  </div>
+  <div class="catalog">
+    <div class="item reveal">
+      <span class="item-tag">E-commerce</span>
+      <h3>E-Commerce Website Analysis</h3>
+      <p>Audited leading e-commerce platforms for UI/UX, checkout flow, and product presentation; compiled improvement recommendations.</p>
+    </div>
+    <div class="item reveal">
+      <span class="item-tag">E-commerce</span>
+      <h3>Online Store Build</h3>
+      <p>Built a functioning e-commerce store on WordPress/WooCommerce, configuring product listings, payment integration, and order management.</p>
+    </div>
+    <div class="item reveal">
+      <span class="item-tag">AI</span>
+      <h3>AI Productivity Research</h3>
+      <p>Researched and evaluated AI tools for workflow automation, content creation, and business productivity.</p>
+    </div>
+    <div class="item reveal">
+      <span class="item-tag">Web Dev</span>
+      <h3>Personal Portfolio Website</h3>
+      <p>Coded a personal portfolio site (About, timeline, skills, projects) using HTML/CSS.</p>
+      <a class="code-link" href="https://github.com/nikunjs2007-gif/OIBSIP" target="_blank" rel="noopener">View code →</a>
+    </div>
+    <div class="item reveal">
+      <span class="item-tag">Web Dev</span>
+      <h3>Cafe Landing Page</h3>
+      <p>Built a responsive landing page for a fictional cafe brand with a nav bar, hero section, and testimonials, using HTML and CSS.</p>
+    </div>
+  </div>
+</section>
+
+<section id="skills" class="wrap">
+  <div class="section-head reveal">
+    <span class="section-num">03</span>
+    <h2>Skills</h2>
+  </div>
+
+  <div class="chip-group reveal">
+    <span class="chip-group-label">Technical</span>
+    <div class="chips">
+      <span class="chip">E-Commerce Ops (WordPress/WooCommerce)</span>
+      <span class="chip">AI/ML Fundamentals</span>
+      <span class="chip">HTML</span>
+      <span class="chip">CSS</span>
+      <span class="chip">JavaScript</span>
+      <span class="chip">Information Architecture</span>
+      <span class="chip">Statistics for Data Analysis</span>
+      <span class="chip">Business Process Analysis</span>
+      <span class="chip">MS Excel · Word · PowerPoint</span>
+    </div>
+  </div>
+
+  <div class="chip-group reveal">
+    <span class="chip-group-label">Strengths</span>
+    <div class="chips">
+      <span class="chip">Analytical &amp; Critical Thinking</span>
+      <span class="chip">Problem Solving</span>
+      <span class="chip">Communication</span>
+      <span class="chip">Teamwork</span>
+      <span class="chip">Adaptability</span>
+      <span class="chip">Attention to Detail</span>
+    </div>
+  </div>
+</section>
+
+<section id="education" class="wrap">
+  <div class="section-head reveal">
+    <span class="section-num">04</span>
+    <h2>Education &amp; Certifications</h2>
+  </div>
+  <div class="two-col">
+    <div class="reveal">
+      <div class="edu-item">
+        <h3>B.S., E-Commerce &amp; Digital Applications</h3>
+        <div class="meta">Expected 2029 · 9.1 CGPA (Year 1)</div>
+      </div>
+      <div class="edu-item">
+        <h3>B.M.S., Minor in Finance</h3>
+        <div class="meta">Expected 2029</div>
+      </div>
+    </div>
+    <div class="reveal">
+      <ul class="cert-list">
+        <li>Artificial Intelligence — iStudio</li>
+        <li>Certificate of Completion, Web Development &amp; Design Internship — Oasis Infobyte</li>
+        <li>Certificate of Appreciation, Web Development &amp; Design Internship — Oasis Infobyte</li>
+        <li>Social Media Marketing — International Model United Nations (IMUN)</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer class="wrap">
+  <span>© 2026 Nikunj Saini</span>
+  <span><a href="mailto:nikunj.s7002@gmail.com">nikunj.s7002@gmail.com</a> · <a href="https://github.com/nikunjs2007-gif" target="_blank" rel="noopener">github.com/nikunjs2007-gif</a></span>
+</footer>
+
+<script>
+  const revealEls = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('in');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    revealEls.forEach(el => io.observe(el));
+  } else {
+    revealEls.forEach(el => el.classList.add('in'));
+  }
+</script>
+
+</body>
+</html>
